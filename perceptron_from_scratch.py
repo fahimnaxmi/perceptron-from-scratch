@@ -1,5 +1,3 @@
-# STINK 3014 - Neural Networks
-# Assignment #1
 # Small Animal Behavior Model (using Perceptron Learning)
 
 # Learning rate alpha
@@ -27,6 +25,7 @@ data = [
 
 # Target outputs (Approach: 1, Avoid: 0)
 target = [0, 0, 1, 1]
+error_history = []
 
 # Training loop for Perceptron learning
 for epoch in range(epochs):
@@ -57,6 +56,7 @@ for epoch in range(epochs):
         print(f"Bias updated by Δbias={alpha * error:.2f} ****> new bias={round(bias, 2)}\n")
     
     # Display total error for this epoch
+    error_history.append(total_error)
     print(f"Total error for Epoch {epoch + 1}: {total_error}\n")
 
 # Display final learned weights and bias
@@ -66,7 +66,7 @@ print(f"Final bias: {round(bias, 2)}\n")
 # Plotting the error reduction over epochs (convergence)
 import matplotlib.pyplot as plt
 
-plt.plot(range(epochs), [total_error] * epochs)  # You can modify error collection if needed
+plt.plot(range(epochs), error_history)
 plt.xlabel('Epochs')
 plt.ylabel('Total Error')
 plt.title('Error Reduction Over Epochs')
